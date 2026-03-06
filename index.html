@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>湘桥村VR导览 - 意见反馈</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            /* 乡村风格浅米色背景 */
+            color: #333;
+            line-height: 1.6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f8f9fa"/><path d="M0 0L100 100M100 0L0 100" stroke="%23e8e9eb" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+            background-size: 50px;
+        }
+
+        /* 页面容器 */
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        /* 头部样式 - 融入乡村VR特色 */
+        .feedback-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .feedback-header h1 {
+            color: #285430;
+            /* 乡村绿主色调 */
+            font-size: 32px;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .feedback-header h1::after {
+            content: "";
+            display: block;
+            width: 80%;
+            height: 3px;
+            background-color: #95a34e;
+            /* 辅助色 */
+            margin: 8px auto 0;
+            border-radius: 3px;
+        }
+
+        .feedback-header p {
+            color: #5a6c46;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+
+        /* 表单卡片样式 */
+        .feedback-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e8e9eb;
+        }
+
+        /* 表单组样式 */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #285430;
+            font-size: 17px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e2db;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #fafbf7;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #95a34e;
+            box-shadow: 0 0 0 3px rgba(149, 163, 78, 0.1);
+            background-color: white;
+        }
+
+        .form-group textarea {
+            min-height: 180px;
+            resize: vertical;
+            line-height: 1.8;
+        }
+
+        /* 星号样式 */
+        .required {
+            color: #d9534f;
+            margin-left: 5px;
+        }
+
+        /* 提交按钮 - 乡村绿主题 */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background-color: #285430;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: #1e4024;
+        }
+
+        .submit-btn:disabled {
+            background-color: #b4b99c;
+            cursor: not-allowed;
+        }
+
+        /* 提示信息 */
+        .error-message {
+            color: #d9534f;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+            line-height: 1.5;
+        }
+
+        .success-message {
+            color: #285430;
+            font-size: 18px;
+            text-align: center;
+            margin-top: 25px;
+            display: none;
+            padding: 20px;
+            background-color: #f0f5e6;
+            border-radius: 8px;
+            border-left: 4px solid #95a34e;
+        }
+
+        /* VR场景选择额外样式 */
+        .scene-tip {
+            font-size: 14px;
+            color: #6b7a58;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+            }
+
+            .feedback-card {
+                padding: 25px 20px;
+            }
+
+            .feedback-header h1 {
+                font-size: 26px;
+            }
+
+            .feedback-header p {
+                font-size: 16px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 页面头部 - 湘桥村VR导览专属 -->
+        <div class="feedback-header">
+            <h1>湘桥村VR导览 - 意见反馈</h1>
+            <p>您的反馈将帮助我们优化湘桥村VR导览体验，让更多人感受乡村之美</p>
+        </div>
+
+        <!-- 反馈表单卡片 -->
+        <div class="feedback-card">
+            <form id="feedbackForm">
+                <!-- 联系方式 -->
+                <div class="form-group">
+                    <label for="contact">联系方式 <span class="required">*</span></label>
+                    <input type="text" id="contact" placeholder="请输入手机号/邮箱（方便我们回复您）">
+                    <div class="error-message" id="contactError">请填写有效的联系方式（手机号或邮箱）</div>
+                </div>
+
+                <!-- VR场景选择 -->
+                <div class="form-group">
+                    <label for="vrScene">反馈涉及的VR场景 <span class="required">*</span></label>
+                    <select id="vrScene">
+                        <option value="">请选择对应的VR场景</option>
+                        <option value="村口全景">村口全景</option>
+                        <option value="村史馆">村史馆</option>
+                        <option value="特色民居">特色民居</option>
+                        <option value="农耕体验区">农耕体验区</option>
+                        <option value="乡村步道">乡村步道</option>
+                        <option value="文化广场">文化广场</option>
+                        <option value="其他场景">其他场景</option>
+                    </select>
+                    <div class="error-message" id="sceneError">请选择反馈涉及的VR场景</div>
+                    <div class="scene-tip">若选择"其他场景"，可在反馈内容中说明具体位置</div>
+                </div>
+
+                <!-- 反馈类型 - 适配VR导览 -->
+                <div class="form-group">
+                    <label for="feedbackType">反馈类型 <span class="required">*</span></label>
+                    <select id="feedbackType">
+                        <option value="">请选择反馈类型</option>
+                        <option value="画面卡顿/加载慢">画面卡顿/加载慢</option>
+                        <option value="视角体验不佳">视角体验不佳</option>
+                        <option value="场景内容错误/缺失">场景内容错误/缺失</option>
+                        <option value="操作不便捷">操作不便捷</option>
+                        <option value="语音讲解问题">语音讲解问题</option>
+                        <option value="建议新增场景/功能">建议新增场景/功能</option>
+                        <option value="其他问题">其他问题</option>
+                    </select>
+                    <div class="error-message" id="typeError">请选择反馈类型</div>
+                </div>
+
+                <!-- 反馈内容 -->
+                <div class="form-group">
+                    <label for="feedbackContent">反馈详情 <span class="required">*</span></label>
+                    <textarea id="feedbackContent" placeholder="请详细描述您遇到的问题或建议，例如：XX场景加载时间过长、XX位置视角看不到关键景观、希望新增XX区域的VR展示等..."></textarea>
+                    <div class="error-message" id="contentError">反馈内容不能为空，且至少8个字</div>
+                </div>
+
+                <!-- 提交按钮 -->
+                <button type="submit" class="submit-btn">提交反馈</button>
+                
+                <!-- 提交成功提示 -->
+                <div class="success-message" id="successMsg">
+                    感谢您的宝贵反馈！我们会尽快优化湘桥村VR导览体验，让乡村美景更好地呈现给大家。
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 获取表单元素
+        const form = document.getElementById('feedbackForm');
+        const contactInput = document.getElementById('contact');
+        const vrSceneSelect = document.getElementById('vrScene');
+        const feedbackTypeSelect = document.getElementById('feedbackType');
+        const feedbackContentTextarea = document.getElementById('feedbackContent');
+        
+        // 获取错误提示元素
+        const contactError = document.getElementById('contactError');
+        const sceneError = document.getElementById('sceneError');
+        const typeError = document.getElementById('typeError');
+        const contentError = document.getElementById('contentError');
+        const successMsg = document.getElementById('successMsg');
+
+        // 手机号/邮箱验证正则
+        const phoneReg = /^1[3-9]\d{9}$/;
+        const emailReg = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        // 表单提交事件
+        form.addEventListener('submit', function(e) {
+            // 阻止表单默认提交行为
+            e.preventDefault();
+            
+            // 初始化验证状态
+            let isFormValid = true;
+
+            // 1. 验证联系方式（手机号或邮箱格式）
+            const contactValue = contactInput.value.trim();
+            if (!contactValue) {
+                contactError.textContent = '联系方式不能为空';
+                contactError.style.display = 'block';
+                isFormValid = false;
+            } else if (!phoneReg.test(contactValue) && !emailReg.test(contactValue)) {
+                contactError.textContent = '请填写有效的手机号或邮箱';
+                contactError.style.display = 'block';
+                isFormValid = false;
+            } else {
+                contactError.style.display = 'none';
+            }
+
+            // 2. 验证VR场景
+            if (!vrSceneSelect.value) {
+                sceneError.style.display = 'block';
+                isFormValid = false;
+            } else {
+                sceneError.style.display = 'none';
+            }
+
+            // 3. 验证反馈类型
+            if (!feedbackTypeSelect.value) {
+                typeError.style.display = 'block';
+                isFormValid = false;
+            } else {
+                typeError.style.display = 'none';
+            }
+
+            // 4. 验证反馈内容
+            const content = feedbackContentTextarea.value.trim();
+            if (!content) {
+                contentError.textContent = '反馈内容不能为空';
+                contentError.style.display = 'block';
+                isFormValid = false;
+            } else if (content.length < 8) {
+                contentError.textContent = '反馈内容至少需要8个字，请详细描述您的问题';
+                contentError.style.display = 'block';
+                isFormValid = false;
+            } else {
+                contentError.style.display = 'none';
+            }
+
+            // 表单验证通过
+            if (isFormValid) {
+                // 模拟提交
+                const submitBtn = document.querySelector('.submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = '提交中...';
+
+                // 模拟接口请求延迟
+                setTimeout(() => {
+                    // 显示成功提示
+                    successMsg.style.display = 'block';
+                    // 重置表单
+                    form.reset();
+                    // 恢复按钮状态
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = '提交反馈';
+                    
+                    // 5秒后隐藏成功提示（乡村场景反馈提示保留更久）
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 5000);
+                }, 1200);
+            }
+        });
+
+        // 输入框聚焦时隐藏错误提示
+        [contactInput, vrSceneSelect, feedbackTypeSelect, feedbackContentTextarea].forEach(element => {
+            element.addEventListener('focus', function() {
+                const errorId = this.id + 'Error';
+                const errorElement = document.getElementById(errorId);
+                if (errorElement) {
+                    errorElement.style.display = 'none';
+                }
+            });
+        });
+
+        // 实时验证联系方式格式
+        contactInput.addEventListener('blur', function() {
+            const value = this.value.trim();
+            if (value && !phoneReg.test(value) && !emailReg.test(value)) {
+                contactError.textContent = '请填写有效的手机号或邮箱';
+                contactError.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
